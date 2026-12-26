@@ -318,7 +318,7 @@ fun BackupSettingsScreen(
     if (progressActive) {
         AlertDialog(
             onDismissRequest = {},
-            title = { Text(progressTitle) },
+            title = { Text(progressTitle.uppercase()) },
             text = {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     LinearProgressIndicator(

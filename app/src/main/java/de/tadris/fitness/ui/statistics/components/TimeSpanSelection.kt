@@ -168,7 +168,7 @@ fun TimeSpanSelection(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        color = de.tadris.fitness.ui.theme.PassadaTheme.colors.s1
     ) {
         Row(
             modifier = Modifier

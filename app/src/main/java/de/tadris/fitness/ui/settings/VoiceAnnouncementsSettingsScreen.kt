@@ -319,9 +319,9 @@ private fun PaceControlDialog(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(stringResource(R.string.lowerPaceLimit), Modifier.weight(1f))
-                    Switch(
+                    de.tadris.fitness.ui.passada.PassadaSwitch(
                         checked = enableLower,
-                        onCheckedChange = { enableLower = it; if (!it) lowerText = "" },
+                        onChange = { enableLower = it; if (!it) lowerText = "" },
                     )
                 }
                 OutlinedTextField(
@@ -338,9 +338,9 @@ private fun PaceControlDialog(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(stringResource(R.string.upperPaceLimit), Modifier.weight(1f))
-                    Switch(
+                    de.tadris.fitness.ui.passada.PassadaSwitch(
                         checked = enableUpper,
-                        onCheckedChange = { enableUpper = it; if (!it) upperText = "" },
+                        onChange = { enableUpper = it; if (!it) upperText = "" },
                     )
                 }
                 OutlinedTextField(

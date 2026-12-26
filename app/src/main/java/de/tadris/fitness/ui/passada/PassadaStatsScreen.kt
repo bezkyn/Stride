@@ -71,6 +71,7 @@ import de.tadris.fitness.ui.dashboard.PassadaTopBar
 import de.tadris.fitness.ui.dashboard.SquareIconButton
 import de.tadris.fitness.ui.theme.PassadaTheme
 import de.tadris.fitness.ui.theme.PassadaType
+import de.tadris.fitness.ui.theme.glassScrollEdges
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -105,7 +106,8 @@ fun PassadaStatsScreen(onTab: (PassadaTab) -> Unit, onNewActivity: () -> Unit) {
         Period.MONTH -> {
             cal.timeInMillis = startOfDay(now); cal.set(Calendar.DAY_OF_MONTH, 1); cal.add(Calendar.MONTH, offset)
             val s = cal.timeInMillis; cal.add(Calendar.MONTH, 1)
-            Triple(s, cal.timeInMillis, SimpleDateFormat("MMMM 'de' yyyy", Locale.getDefault()).format(Date(s)).replaceFirstChar { it.uppercase() })
+            val pat = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "MMMM yyyy")
+            Triple(s, cal.timeInMillis, SimpleDateFormat(pat, Locale.getDefault()).format(Date(s)).replaceFirstChar { it.uppercase() })
         }
         Period.YEAR -> {
             cal.timeInMillis = startOfDay(now); cal.set(Calendar.DAY_OF_YEAR, 1); cal.add(Calendar.YEAR, offset)
@@ -125,7 +127,8 @@ fun PassadaStatsScreen(onTab: (PassadaTab) -> Unit, onNewActivity: () -> Unit) {
             val weeks = generateSequence(startOfWeek(from)) { it + 7 * DAY_MS }.takeWhile { it < to }.toList()
             weeks.map { w ->
                 val c = Calendar.getInstance().apply { timeInMillis = w + 3 * DAY_MS }
-                "S${c.get(Calendar.WEEK_OF_YEAR)}" to inRange.filter { it.start in w until w + 7 * DAY_MS }
+                val prefix = if (Locale.getDefault().language == "pt" || Locale.getDefault().language == "es" || Locale.getDefault().language == "fr") "S" else "W"
+                "$prefix${c.get(Calendar.WEEK_OF_YEAR)}" to inRange.filter { it.start in w until w + 7 * DAY_MS }
             }
         }
         Period.YEAR -> {
@@ -166,7 +169,15 @@ fun PassadaStatsScreen(onTab: (PassadaTab) -> Unit, onNewActivity: () -> Unit) {
         bottomBar = { PassadaBottomBar(PassadaTab.STATS, onTab, onNewActivity) },
     ) { padding ->
         Column(
-            Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp),
+            Modifier
+                .glassScrollEdges(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    top = padding.calculateTopPadding() + 4.dp,
+                    bottom = padding.calculateBottomPadding() + 12.dp,
+                    start = 16.dp,
+                    end = 16.dp,
+                ),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             // controle segmentado
@@ -176,10 +187,12 @@ fun PassadaStatsScreen(onTab: (PassadaTab) -> Unit, onNewActivity: () -> Unit) {
             ) {
                 listOf(Period.WEEK to R.string.period_week, Period.MONTH to R.string.period_month, Period.YEAR to R.string.period_year, Period.ALL to R.string.period_all).forEach { (p, res) ->
                     val on = p == period
+                    val activeBg = if (pc.isDark) pc.coral else pc.coralText
+                    val activeFg = if (pc.isDark) de.tadris.fitness.ui.theme.Brand.Ink else Color.White
                     Box(
-                        Modifier.weight(1f).height(36.dp).clip(RoundedCornerShape(10.dp)).background(if (on) pc.coral else Color.Transparent).clickable { period = p; offset = 0 },
+                        Modifier.weight(1f).height(36.dp).clip(RoundedCornerShape(10.dp)).background(if (on) activeBg else Color.Transparent).clickable { period = p; offset = 0 },
                         contentAlignment = Alignment.Center,
-                    ) { Text(stringResource(res), style = MaterialTheme.typography.labelLarge, color = if (on) Color.White else pc.muted) }
+                    ) { Text(stringResource(res), style = MaterialTheme.typography.labelLarge, color = if (on) activeFg else pc.muted) }
                 }
             }
             if (period != Period.ALL) {

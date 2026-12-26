@@ -70,7 +70,7 @@ fun BarChart(
     val barSelectedColor = de.tadris.fitness.ui.theme.PassadaTheme.colors.lime
     val labelStyle = MaterialTheme.typography.labelSmall
     val labelColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val pillColor = MaterialTheme.colorScheme.surfaceVariant
+    val pillColor = de.tadris.fitness.ui.theme.PassadaTheme.colors.s2
     val pillTextColor = MaterialTheme.colorScheme.onSurfaceVariant
     val textMeasurer = rememberTextMeasurer()
 

@@ -130,7 +130,7 @@ fun RecordingActiveBottomSheet(
         if (paused) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(
-                    Modifier.weight(1f).height(64.dp).clip(RoundedCornerShape(16.dp)).background(Brand.Lime)
+                    Modifier.weight(1f).height(64.dp).clip(RoundedCornerShape(14.dp)).background(Brand.Lime)
                         .clickable(role = Role.Button) { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onPauseResume() },
                     horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -162,7 +162,7 @@ fun RecordingActiveBottomSheet(
 private fun SquareControl(icon: Int, label: String, onClick: () -> Unit) {
     val pc = PassadaTheme.colors
     Box(
-        Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(pc.s1).border(1.dp, pc.line, RoundedCornerShape(16.dp))
+        Modifier.size(56.dp).clip(RoundedCornerShape(14.dp)).background(pc.s1).border(1.dp, pc.line, RoundedCornerShape(14.dp))
             .semantics { contentDescription = label }.clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Icon(painterResource(icon), null, tint = pc.ink, modifier = Modifier.size(22.dp)) }
@@ -181,7 +181,7 @@ fun HoldToFinishButton(onStop: () -> Unit, modifier: Modifier = Modifier) {
     LaunchedEffect(pressing) { if (pressing) while (true) { delay(100); haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick) } }
 
     Box(
-        modifier.height(64.dp).clip(RoundedCornerShape(16.dp)).background(pc.s1).border(1.dp, pc.line, RoundedCornerShape(16.dp))
+        modifier.height(64.dp).clip(RoundedCornerShape(14.dp)).background(pc.s1).border(1.dp, pc.line, RoundedCornerShape(14.dp))
             .pointerInput(Unit) {
                 detectTapGestures(onPress = {
                     pressing = true

@@ -143,7 +143,7 @@ private fun ShoeDialog(shoe: Shoe?, onDismiss: () -> Unit) {
     var retired by remember { mutableStateOf(shoe?.retired ?: false) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(if (shoe == null) R.string.shoes_add else R.string.shoes_edit)) },
+        title = { Text(stringResource(if (shoe == null) R.string.shoes_add else R.string.shoes_edit).uppercase()) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(name, { name = it.take(40) }, label = { Text(stringResource(R.string.shoes_name)) }, singleLine = true)
@@ -212,7 +212,7 @@ fun WorkoutShoeRow(workout: Workout) {
     if (picking) {
         AlertDialog(
             onDismissRequest = { picking = false },
-            title = { Text(stringResource(R.string.shoes)) },
+            title = { Text(stringResource(R.string.shoes).uppercase()) },
             text = {
                 Column {
                     (shoes.map { it.id to it.name } + (0L to stringResource(R.string.shoes_none))).forEach { (id, n) ->

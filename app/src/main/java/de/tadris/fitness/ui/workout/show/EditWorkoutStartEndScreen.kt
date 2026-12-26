@@ -225,7 +225,7 @@ private fun EditWorkoutStartEndContent(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            PhIcons.ArrowBack,
+                            painterResource(R.drawable.ph_caret_left),
                             contentDescription = stringResource(R.string.actionBack),
                         )
                     }

@@ -193,7 +193,7 @@ fun PreStartBottomSheet(
                 onClick = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onStart() },
                 modifier = Modifier
                     .weight(1f)
-                    .height(56.dp),
+                    .height(54.dp),
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = de.tadris.fitness.ui.theme.Brand.Coral,

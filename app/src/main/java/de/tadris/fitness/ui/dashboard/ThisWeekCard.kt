@@ -70,7 +70,7 @@ internal fun ThisWeekCard(allWorkouts: List<Workout>, weeklyGoal: Int = 0, onCli
 
     val distance = week.sumOf { it.distance }.toInt()
     val duration = week.sumOf { it.activeDuration }
-    val kcal = week.sumOf { it.kcal }.toInt()
+    val totalEnergy = week.sumOf { it.energy }
     val perDay = (0 until 7).map { i ->
         val from = weekStart + i * DAY_MS
         val inDay = week.filter { it.start in from until from + DAY_MS }
@@ -117,7 +117,8 @@ internal fun ThisWeekCard(allWorkouts: List<Workout>, weeklyGoal: Int = 0, onCli
                     val st = MaterialTheme.typography.bodyMedium
                     val c = MaterialTheme.colorScheme.onSurfaceVariant
                     Text(shortDuration(duration), style = st, color = c)
-                    Text("$kcal kcal", style = st, color = c)
+                    val energyUtils = Instance.getInstance(context).energyUnitUtils
+                    Text(energyUtils.getEnergy(totalEnergy), style = st, color = c)
                     Text(pluralStringResource(R.plurals.activities_count, week.size, week.size), style = st, color = c)
                 }
                 Spacer(Modifier.height(6.dp))

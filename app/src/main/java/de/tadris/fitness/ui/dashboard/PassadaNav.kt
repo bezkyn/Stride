@@ -87,10 +87,9 @@ fun PassadaBottomBar(
     onSelect: (PassadaTab) -> Unit,
     onNewActivity: () -> Unit,
 ) {
-    val glass = PassadaTheme.colors.glass
     // Barra cheia e reta em todos os temas; no Vidro mantém o fundo translúcido
     Surface(
-        color = if (glass) Color(0xB31A1F29) else PassadaTheme.colors.s1,
+        color = PassadaTheme.colors.navBar,
         shape = androidx.compose.ui.graphics.RectangleShape,
     ) {
         Column {
@@ -309,7 +308,10 @@ fun PassadaTopBar(
         }
         Text(
             text = title.uppercase(),
-            style = if (onBack != null) PassadaType.title2.copy(fontSize = PassadaType.title2.fontSize * 1.2f) else PassadaType.title1,
+            style = if (onBack != null) PassadaType.title2.copy(
+                fontSize = PassadaType.title2.fontSize * 1.2f,
+                lineHeight = PassadaType.title2.lineHeight * 1.2f,
+            ) else PassadaType.title1,
             color = PassadaTheme.colors.ink,
             maxLines = 1,
             modifier = Modifier.weight(1f),

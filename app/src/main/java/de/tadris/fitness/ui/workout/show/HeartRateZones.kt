@@ -34,7 +34,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -75,7 +74,7 @@ fun HeartRateZonesCard(samples: List<HeartRateSample>) {
     val maxHr = remember { prefs.age?.let { maxHeartRate(it) } ?: 190 }
     val zones = remember(samples, maxHr) { timeInZones(samples, maxHr) }
     val total = zones.sum().coerceAtLeast(1)
-    val colors = listOf(Color(0xFF7CC4FF), Color(0xFF4FD1C5), pc.lime, Color(0xFFFFB547), pc.coral)
+    val colors = listOf(pc.time, pc.altitude, pc.pace, pc.energy, pc.coralText)
     val names = listOf(R.string.hr_z1, R.string.hr_z2, R.string.hr_z3, R.string.hr_z4, R.string.hr_z5)
     PassadaCard(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {

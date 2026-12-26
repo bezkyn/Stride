@@ -65,12 +65,14 @@ data class PassadaColors(
     val solid: Color = bg,
     /** Superfície opaca para folhas, diálogos e botões sobre o mapa (nunca translúcida). */
     val sheet: Color = s1,
+    /** Fundo da barra de navegação inferior. */
+    val navBar: Color = s1,
 )
 
 val PassadaDark = PassadaColors(
     isDark = true,
     bg = Color(0xFF0E1116), s1 = Color(0xFF191D24), s2 = Color(0xFF232831), line = Color(0xFF2C323C),
-    ink = Color(0xFFF4F6F8), muted = Color(0xFFA3ABB7), faint = Color(0xFF6F7785),
+    ink = Color(0xFFF4F6F8), muted = Color(0xFFA3ABB7), faint = Color(0xFF88909E),
     coral = Brand.Coral, coralText = Color(0xFFFF7A6E),
     lime = Brand.Lime, limeText = Brand.Lime, onLime = Brand.Ink,
     distance = Color(0xFFFF7A6E), time = Color(0xFF7CC4FF), pace = Brand.Lime,
@@ -80,23 +82,24 @@ val PassadaDark = PassadaColors(
 val PassadaLight = PassadaColors(
     isDark = false,
     bg = Color(0xFFF4F6F8), s1 = Color(0xFFFFFFFF), s2 = Color(0xFFEBEEF2), line = Color(0xFFDCE1E7),
-    ink = Color(0xFF0E1116), muted = Color(0xFF5A6270), faint = Color(0xFF8A919C),
+    ink = Color(0xFF0E1116), muted = Color(0xFF5A6270), faint = Color(0xFF646C79),
     coral = Brand.Coral, coralText = Color(0xFFD42F22),
     lime = Brand.Lime, limeText = Color(0xFF4D7C0F), onLime = Brand.Ink,
     distance = Color(0xFFD42F22), time = Color(0xFF1D6FD1), pace = Color(0xFF4D7C0F),
-    speed = Color(0xFF6D4BD8), energy = Color(0xFFB26A00), altitude = Color(0xFF0F8A80),
+    speed = Color(0xFF6D4BD8), energy = Color(0xFF9A5A00), altitude = Color(0xFF0D7A71),
     map = Color(0xFFE9ECEF), road = Color(0xFFFFFFFF),
 )
 
-val PassadaOled = PassadaDark.copy(bg = Color(0xFF000000), solid = Color(0xFF000000), sheet = Color(0xFF111318), s1 = Color(0xFF111318), s2 = Color(0xFF1A1D23), line = Color(0xFF23272E))
+val PassadaOled = PassadaDark.copy(bg = Color(0xFF000000), solid = Color(0xFF000000), sheet = Color(0xFF111318), s1 = Color(0xFF111318), s2 = Color(0xFF1A1D23), line = Color(0xFF23272E), navBar = Color(0xFF111318))
 
 /** Vidro: paleta Pulso sobre manchas coral, azul e lima, com cartões translúcidos (estilo Finan+). */
 val PassadaGlass = PassadaDark.copy(
     glass = true,
     bg = Color.Transparent,
     solid = Color(0xFF0E1116),
+    navBar = Color(0xB31A1F29),
     s1 = Color(0x17FFFFFF), s2 = Color(0x24FFFFFF), line = Color(0x26FFFFFF),
-    muted = Color(0xFFB4BBC6), faint = Color(0xFF808896),
+    muted = Color(0xFFB4BBC6), faint = Color(0xFF929AA8),
 )
 
 // ---- Material 3: tema escuro (padrão) ----

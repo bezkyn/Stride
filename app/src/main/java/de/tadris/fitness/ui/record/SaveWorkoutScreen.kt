@@ -103,7 +103,7 @@ fun SaveWorkoutScreen(onSave: (String) -> Unit, onDiscard: () -> Unit) {
     if (confirmDiscard) {
         AlertDialog(
             onDismissRequest = { confirmDiscard = false },
-            title = { Text(stringResource(R.string.deleteWorkout)) },
+            title = { Text(stringResource(R.string.deleteWorkout).uppercase()) },
             text = { Text(stringResource(R.string.deleteWorkoutMessage)) },
             confirmButton = { TextButton(onClick = { confirmDiscard = false; onDiscard() }) { Text(stringResource(R.string.delete)) } },
             dismissButton = { TextButton(onClick = { confirmDiscard = false }) { Text(stringResource(R.string.cancel)) } },
