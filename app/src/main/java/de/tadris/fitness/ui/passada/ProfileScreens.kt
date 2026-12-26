@@ -359,7 +359,7 @@ fun PassadaAboutScreen(onBack: () -> Unit, onAdvanced: () -> Unit) {
             UpdateCard()
             PassadaCard(Modifier.fillMaxWidth(), contentPadding = 0.dp) {
                 SettingsRowP(R.drawable.ph_code, pc.muted, stringResource(R.string.aboutSourceCode), external = true) { open(context.getString(R.string.urlRepository)) }
-                SettingsRowP(R.drawable.ph_shield, pc.muted, stringResource(R.string.aboutPrivacyPolicy), external = true) { open(context.getString(R.string.urlPrivacy)) }
+                SettingsRowP(R.drawable.ph_shield, pc.muted, stringResource(R.string.aboutPrivacyPolicy), external = true) { open(context.getString(R.string.url_privacy_policy)) }
                 SettingsRowP(R.drawable.ph_list, pc.muted, stringResource(R.string.aboutChangelog), external = true) { open(context.getString(R.string.urlChangelog)) }
                 SettingsRowP(R.drawable.ic_bug_report, pc.muted, stringResource(R.string.aboutReportBug), external = true) { open(context.getString(R.string.urlBugReport)) }
                 SettingsRowP(R.drawable.ph_translate, pc.muted, stringResource(R.string.aboutHelpTranslating), external = true, last = true) { open(context.getString(R.string.urlWeblate)) }

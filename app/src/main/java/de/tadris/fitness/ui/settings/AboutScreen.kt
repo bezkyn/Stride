@@ -62,7 +62,7 @@ fun AboutScreen(
     val context = LocalContext.current
 
     val urlRepository = stringResource(R.string.urlRepository)
-    val urlPrivacy = stringResource(R.string.urlPrivacy)
+    val urlPrivacy = stringResource(R.string.url_privacy_policy)
     val urlChangelog = stringResource(R.string.urlChangelog)
     val urlCopyrightNotices = stringResource(R.string.urlCopyrightNotices)
     val urlBugReport = stringResource(R.string.urlBugReport)
