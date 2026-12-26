@@ -126,4 +126,12 @@
     <string name="update_ready_title">Update ready</string>
     <string name="update_ready_text">Tap to install the new version of Stride</string>
     <string name="update_error">Could not check right now</string>
+    <string name="offline_maps_intro">Download the map of your region to see it while you train, even without internet.</string>
+    <string name="offline_maps_use">Use offline map</string>
+    <string name="offline_maps_use_hint">Shows the downloaded map instead of the online map</string>
+    <string name="offline_maps_no_folder">No folder chosen</string>
+    <string name="offline_maps_download_hint">Choose your region and download it to the folder</string>
+    <string name="offline_maps_link_hint">Download maps to use without internet</string>
+    <string name="offline_maps_on">On</string>
+    <string name="offline_maps_off">Off</string>
 </resources>

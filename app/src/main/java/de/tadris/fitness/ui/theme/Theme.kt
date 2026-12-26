@@ -179,7 +179,6 @@ fun PassadaTheme(
   val context = LocalContext.current
   val prefs = remember { Instance.getInstance(context).userPreferences }
   val themeSetting = remember { prefs.themeSetting }
-  val useSystemColors = remember { prefs.useSystemColors }
   val systemDark = isSystemInDarkTheme()
   val oled = themeSetting == ThemeSetting.OLED
   val glass = themeSetting == ThemeSetting.GLASS
@@ -190,9 +189,6 @@ fun PassadaTheme(
   }
 
   val baseScheme = when {
-      !glass && useSystemColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-          if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-      }
       darkTheme -> darkScheme
       else -> lightScheme
   }

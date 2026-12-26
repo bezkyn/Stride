@@ -79,33 +79,13 @@ fun InterfaceSettingsScreen(onBack: () -> Unit) {
     var unitSystemId by remember { mutableStateOf(prefs.distanceUnitSystemId) }
 
     // --- Map preferences ---
-    var mapStyle by remember { mutableStateOf(prefs.mapStyle) }
-    var mapTheme by remember { mutableStateOf(prefs.mapTheme) }
-    var trackStyleMode by remember { mutableStateOf(prefs.trackStyleMode) }
-    var trackStyle by remember { mutableStateOf(prefs.trackStyle) }
-    var offlineMapDir by remember { mutableStateOf(prefs.offlineMapDirectoryName ?: "") }
 
     // --- Appearance ---
     var themeSetting by remember { mutableStateOf(prefs.themeSetting) }
-    var useSystemColors by remember { mutableStateOf(prefs.useSystemColors) }
     var dateFormat by remember { mutableStateOf(prefs.dateFormatSetting) }
     var timeFormat by remember { mutableStateOf(prefs.timeFormatSetting) }
     var firstDayOfWeek by remember { mutableStateOf(sharedPrefs.getString("firstDayOfWeek", "system") ?: "system") }
     var energyUnit by remember { mutableStateOf(prefs.energyUnit) }
-
-    // --- File picker ---
-    val folderPickerLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocumentTree()
-    ) { uri: Uri? ->
-        if (uri != null) {
-            context.contentResolver.takePersistableUriPermission(
-                uri,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            )
-            sharedPrefs.edit().putString("offlineMapDirectoryName", uri.toString()).apply()
-            offlineMapDir = uri.toString()
-        }
-    }
 
     Scaffold(
         topBar = {
@@ -154,107 +134,6 @@ fun InterfaceSettingsScreen(onBack: () -> Unit) {
             }
 
             item {
-                SettingsCategory(title = stringResource(R.string.preferencesCategoryMap))
-            }
-
-            item {
-                ListPreferenceItem(
-                    title = stringResource(R.string.mapStyle),
-                    entries = stringArrayResource(R.array.pref_map_layers),
-                    entryValues = stringArrayResource(R.array.pref_map_layers_values),
-                    selectedValue = mapStyle,
-                    onValueChange = { value ->
-                        mapStyle = value
-                        prefs.mapStyle = value
-                    },
-                )
-            }
-
-            item {
-                ListPreferenceItem(
-                    title = stringResource(R.string.mapTheme),
-                    entries = stringArrayResource(R.array.pref_map_theme),
-                    entryValues = stringArrayResource(R.array.pref_map_theme_values),
-                    selectedValue = mapTheme,
-                    onValueChange = { value ->
-                        mapTheme = value
-                        prefs.mapTheme = value
-                    },
-                )
-            }
-
-            item {
-                ListPreferenceItem(
-                    title = stringResource(R.string.prefTrackStyleUsageTitle),
-                    entries = stringArrayResource(R.array.pref_track_style_usage),
-                    entryValues = stringArrayResource(R.array.pref_track_style_usage_values),
-                    selectedValue = trackStyleMode,
-                    onValueChange = { value ->
-                        trackStyleMode = value
-                        prefs.trackStyleMode = value
-                    },
-                )
-            }
-
-            item {
-                val trackStyleValues = stringArrayResource(R.array.pref_track_style_values)
-                ListPreferenceItem(
-                    title = stringResource(R.string.trackStyle),
-                    entries = stringArrayResource(R.array.pref_track_style),
-                    entryValues = trackStyleValues,
-                    selectedValue = trackStyle,
-                    onValueChange = { value ->
-                        trackStyle = value
-                        prefs.trackStyle = value
-                    },
-                    itemSupportingContent = { index ->
-                        val strategy = remember(trackStyleValues[index]) {
-                            TrackStyles.gradientStrategy(trackStyleValues[index])
-                        }
-                        if (strategy != null) {
-                            GradientSwatch(strategy)
-                        }
-                    },
-                )
-            }
-
-            item {
-                val isOffline = mapStyle == "offline"
-                ClickableSettingsItem(
-                    title = stringResource(R.string.pref_map_directory),
-                    supporting = if (isOffline) offlineMapDir.ifEmpty { null } else stringResource(R.string.offlineMapRequiresOfflineStyle),
-                    enabled = isOffline,
-                    onClick = { folderPickerLauncher.launch(null) },
-                )
-            }
-
-            item {
-                val isOffline = mapStyle == "offline"
-                ClickableSettingsItem(
-                    title = stringResource(R.string.downloadMapsTitle),
-                    supporting = if (!isOffline) stringResource(R.string.offlineMapRequiresOfflineStyle) else null,
-                    enabled = isOffline,
-                    onClick = {
-                        val mapDir = prefs.offlineMapDirectoryName
-                        if (mapDir != null) {
-                            val docFile = DocumentFile.fromTreeUri(context, Uri.parse(mapDir))
-                            if (docFile != null && docFile.canWrite()) {
-                                context.startActivity(
-                                    Intent(context, DownloadMapsActivity::class.java)
-                                )
-                                return@ClickableSettingsItem
-                            }
-                        }
-                        Toast.makeText(
-                            context,
-                            R.string.downloadMapsSpecifyDirectory,
-                            Toast.LENGTH_LONG
-                        ).show()
-                    },
-                )
-            }
-
-            item {
                 SettingsCategory(title = stringResource(R.string.preferencesCategoryAppearance))
             }
 
@@ -270,20 +149,6 @@ fun InterfaceSettingsScreen(onBack: () -> Unit) {
                         Toast.makeText(context, R.string.hintRestart, Toast.LENGTH_LONG).show()
                     },
                 )
-            }
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                item {
-                    SwitchSettingsItem(
-                        title = stringResource(R.string.pref_use_system_colors),
-                        checked = useSystemColors,
-                        onCheckedChange = { value ->
-                            useSystemColors = value
-                            prefs.useSystemColors = value
-                            Toast.makeText(context, R.string.hintRestart, Toast.LENGTH_LONG).show()
-                        },
-                    )
-                }
             }
 
             item {
@@ -343,7 +208,7 @@ fun InterfaceSettingsScreen(onBack: () -> Unit) {
 }
 
 @Composable
-private fun GradientSwatch(drawable: GradientColoringStrategy) {
+internal fun GradientSwatch(drawable: GradientColoringStrategy) {
     val gradient = remember(drawable) { drawable.asGradientDrawable() }
     Spacer(
         modifier = Modifier

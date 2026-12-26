@@ -6,7 +6,7 @@ This policy explains what data the Android app "Stride" stores and how it is use
 
 ## Collected information
 
-The maintainer of Stride, Juscelino Be, DOES NOT COLLECT ANY PERSONAL DATA. The app has no account, no analytics and no ads.
+The maintainer of Stride, bezkyn, DOES NOT COLLECT ANY PERSONAL DATA. The app has no account, no analytics and no ads.
 
 Stride saves all settings and workout related data on the device. This includes:
 
