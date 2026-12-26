@@ -128,6 +128,7 @@ fun PassadaProfileScreen(
     onProfile: () -> Unit,
     onRecording: () -> Unit,
     onMap: () -> Unit,
+    onOfflineMaps: () -> Unit,
     onSteps: () -> Unit,
     onAppearance: () -> Unit,
     onWorkoutTypes: () -> Unit,
@@ -149,7 +150,6 @@ fun PassadaProfileScreen(
     val unitValues = stringArrayResource(R.array.pref_unit_system_values)
     val unitName = units.getOrNull(unitValues.indexOf(prefs.distanceUnitSystemId)) ?: units.first()
     val m = prefs.measurements
-    var systemColors by remember { mutableStateOf(prefs.useSystemColors) }
 
     Scaffold(
         containerColor = pc.bg,
@@ -181,18 +181,25 @@ fun PassadaProfileScreen(
             SettingsGroupP(stringResource(R.string.group_recording_map)) {
                 SettingsRowP(R.drawable.ph_record_duo, pc.coralText, stringResource(R.string.preferencesRecordingTitle), onClick = onRecording)
                 SettingsRowP(R.drawable.ph_steps_duo, pc.limeText, stringResource(R.string.stepTrackingTitle), onClick = onSteps)
-                SettingsRowP(R.drawable.ph_map_duo, pc.altitude, stringResource(R.string.map_style), stringResource(R.string.map_style_default), onClick = onMap)
-                SettingsRowP(R.drawable.ph_download_duo, pc.time, stringResource(R.string.offline_maps), last = true, onClick = onMap)
+                // relê o estilo ao voltar das telas de mapa
+                var mapStyle by remember { mutableStateOf(prefs.mapStyle) }
+                val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+                androidx.compose.runtime.DisposableEffect(owner) {
+                    val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+                        if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) mapStyle = prefs.mapStyle
+                    }
+                    owner.lifecycle.addObserver(obs)
+                    onDispose { owner.lifecycle.removeObserver(obs) }
+                }
+                val mapNames = stringArrayResource(R.array.pref_map_layers)
+                val mapValues = stringArrayResource(R.array.pref_map_layers_values)
+                val mapName = mapNames.getOrNull(mapValues.indexOf(mapStyle)) ?: stringResource(R.string.map_style_default)
+                SettingsRowP(R.drawable.ph_map_duo, pc.altitude, stringResource(R.string.preferencesCategoryMap), mapName, onClick = onMap)
+                SettingsRowP(R.drawable.ph_download_duo, pc.time, stringResource(R.string.offline_maps),
+                    stringResource(if (mapStyle == "offline") R.string.offline_maps_on else R.string.offline_maps_off), last = true, onClick = onOfflineMaps)
             }
             SettingsGroupP(stringResource(R.string.group_appearance)) {
-                SettingsRowP(R.drawable.ph_theme_duo, pc.ink, stringResource(R.string.theme), themeName(prefs.themeSetting), onClick = onAppearance)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    SettingsRowP(R.drawable.ph_palette_duo, pc.speed, stringResource(R.string.pref_use_system_colors), last = true, trailing = {
-                        PassadaSwitch(systemColors) {
-                            systemColors = it; prefs.useSystemColors = it; (context as? Activity)?.recreate()
-                        }
-                    }) { systemColors = !systemColors; prefs.useSystemColors = systemColors; (context as? Activity)?.recreate() }
-                }
+                SettingsRowP(R.drawable.ph_theme_duo, pc.ink, stringResource(R.string.theme), themeName(prefs.themeSetting), last = true, onClick = onAppearance)
             }
             SettingsGroupP(stringResource(R.string.group_data)) {
                 SettingsRowP(R.drawable.ph_sneaker_duo, pc.limeText, stringResource(R.string.shoes), onClick = onShoes)

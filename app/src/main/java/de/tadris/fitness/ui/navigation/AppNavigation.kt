@@ -98,6 +98,12 @@ sealed interface Route {
     data object InterfaceSettings : Route
 
     @Serializable
+    data object MapSettings : Route
+
+    @Serializable
+    data object OfflineMaps : Route
+
+    @Serializable
     data object RecordingSettings : Route
 
     @Serializable
@@ -376,7 +382,8 @@ fun AppNavigation(
                 onNewActivity = { showNewActivity = true },
                 onProfile = { navController.navigate(Route.ProfileSettings) },
                 onRecording = { navController.navigate(Route.RecordingSettings) },
-                onMap = { navController.navigate(Route.InterfaceSettings) },
+                onMap = { navController.navigate(Route.MapSettings) },
+                onOfflineMaps = { navController.navigate(Route.OfflineMaps) },
                 onSteps = { navController.navigate(Route.StepsOverview) },
                 onAppearance = { navController.navigate(Route.Appearance) },
                 onWorkoutTypes = { navController.navigate(Route.ManageWorkoutTypes) },
@@ -419,6 +426,15 @@ fun AppNavigation(
                 sourceId = backStackEntry.toRoute<Route.ConfigureExportTargets>().sourceId,
                 onBack = { navController.popBackStack() },
             )
+        }
+        composable<Route.MapSettings> {
+            de.tadris.fitness.ui.settings.MapSettingsScreen(
+                onBack = { navController.popBackStack() },
+                onOfflineMaps = { navController.navigate(Route.OfflineMaps) },
+            )
+        }
+        composable<Route.OfflineMaps> {
+            de.tadris.fitness.ui.settings.OfflineMapsScreen(onBack = { navController.popBackStack() })
         }
         composable<Route.InterfaceSettings> {
             InterfaceSettingsScreen(

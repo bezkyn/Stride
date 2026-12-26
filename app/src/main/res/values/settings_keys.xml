@@ -176,8 +176,8 @@
     <string name="urlWeblate" translatable="false">https://github.com/bezkyn/Stride/issues</string>
     <string name="urlPrivacy" translatable="false">https://github.com/bezkyn/Stride/blob/main/doc/privacy-policy.md</string>
     <string name="authorName" translatable="false">Jannis Scheibe</string>
-    <string name="passadaMaintainer" translatable="false">Juscelino Be</string>
-    <string name="urlPassadaMaintainer" translatable="false">https://github.com/juscelino25bezerra-art</string>
+    <string name="passadaMaintainer" translatable="false">bezkyn</string>
+    <string name="urlPassadaMaintainer" translatable="false">https://github.com/bezkyn</string>
     <string name="urlFitoTrack" translatable="false">https://codeberg.org/jannis/FitoTrack</string>
     <string name="urlAuthor" translatable="false">https://codeberg.org/jannis</string>
     <string name="emailAuthor" translatable="false">jannis@tadris.de</string>
