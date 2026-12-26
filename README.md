@@ -14,7 +14,7 @@ O Stride é um fork do [FitoTrack](https://codeberg.org/jannis/FitoTrack), app l
   <img src="doc/readme/percurso.png" width="50%" alt="Veja como foi. O percurso no mapa, o ritmo, a subida e o tempo de cada quilômetro."><img src="doc/readme/meta.png" width="50%" alt="Bata a meta da semana. Escolha quantos quilômetros quer fazer e não perca a sequência.">
 </p>
 <p>
-  <img src="doc/readme/conquistas.png" width="50%" alt="Supere você mesmo. Recordes, medalhas e um desafio por mês. Tudo fica no celular."><img src="doc/readme/atividades.png" width="50%" alt="Muito além da corrida. Pedal, trilha, caminhada, remo, patins e outras atividades.">
+  <img src="doc/readme/recordes.png" width="50%" alt="Supere você mesmo. Recordes, conquistas e um desafio por mês. Tudo fica no celular."><img src="doc/readme/atividades.png" width="50%" alt="Muito além da corrida. Pedal, trilha, caminhada, remo, patins e outras atividades.">
 </p>
 
 ## O que mais ele faz
