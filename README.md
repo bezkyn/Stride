@@ -1,40 +1,67 @@
-# Stride
+<p>
+  <img src="doc/readme/capa.png" width="100%" alt="Stride: cada passada conta. Grave corridas, caminhadas, pedais e trilhas no Android.">
+</p>
 
-**Every stride counts. Cada passada conta.**
+**Baixar:** [APK para Android](../../releases/latest)
 
-Stride é um app Android de código aberto para gravar caminhadas, corridas, pedais e trilhas com GPS. Mostra distância, ritmo, altitude e estatísticas da sua evolução, com metas, recordes, sequências e conquistas calculados no próprio celular. Não tem anúncios, não pede conta e não usa nuvem: todos os seus dados ficam no seu celular.
+O Stride grava o seu treino com GPS e mostra distância, tempo, ritmo e subida. Serve para corrida, caminhada, pedal, trilha e várias outras atividades.
 
-> 🚧 **Versão de testes (0.1).** A identidade visual é a "Pulso": coral, lima e tinta, Barlow Condensed e o símbolo S inclinado a 16°.
+Fiz para registrar os meus próprios treinos e deixei aberto porque pode servir para os seus também. Não pede cadastro, não tem anúncio e não usa nuvem.
 
-## Baixar
+O Stride é um fork do [FitoTrack](https://codeberg.org/jannis/FitoTrack), app livre criado por Jannis Scheibe. [Veja o que veio de lá](#de-onde-ele-veio).
 
-O APK de testes é gerado automaticamente a cada atualização e fica na pré-release **[dev](../../releases/tag/dev)**. Ele ainda não é uma versão estável.
+<p>
+  <img src="doc/readme/percurso.png" width="50%" alt="Veja como foi. O percurso no mapa, o ritmo, a subida e o tempo de cada quilômetro."><img src="doc/readme/meta.png" width="50%" alt="Bata a meta da semana. Escolha quantos quilômetros quer fazer e não perca a sequência.">
+</p>
+<p>
+  <img src="doc/readme/recordes.png" width="50%" alt="Supere você mesmo. Recordes, conquistas e um desafio por mês. Tudo fica no celular."><img src="doc/readme/atividades.png" width="50%" alt="Muito além da corrida. Pedal, trilha, caminhada, remo, patins e outras atividades.">
+</p>
 
-O pacote do app é `app.stride`.
+## O que mais ele faz
 
-## Compilar
+- Pausa sozinho quando você para e fala os dados por voz durante o treino.
+- Funciona com mapas offline e com sensor de frequência cardíaca por Bluetooth.
+- Conta os seus passos o dia todo.
+- Tem treinos guiados, rotas favoritas e controle de uso do tênis.
+- Cria imagens e figurinhas do treino para você compartilhar.
+- Lembra você de treinar nos dias que escolher.
+- Importa e exporta GPX, e envia os treinos para o Health Connect se você quiser.
+- Vem com os temas Vidro, escuro, claro e OLED.
 
-O build roda no GitHub Actions (`.github/workflows/build.yml`) a cada push. Para compilar na sua máquina, use JDK 21:
+O que mudou em cada versão está na [página de versões](../../releases).
 
-```bash
-./gradlew assembleDebug
-```
+## Instalar
 
-## Privacidade
+Baixe o APK na [página de versões](../../releases/latest) e abra o arquivo. Se o Android pedir, permita instalar apps desconhecidos. Precisa de Android 8.0 ou mais novo.
 
-A política de privacidade está em [doc/privacy-policy.md](doc/privacy-policy.md).
+Depois disso, o próprio Stride avisa quando sai versão nova.
+
+## Seus dados ficam com você
+
+Os treinos ficam guardados só no seu celular. Faça backup pelo app de vez em quando, porque sem ele não dá para recuperar nada se você perder o aparelho.
+
+A internet serve para carregar o mapa e procurar atualizações. O resto está na [política de privacidade](doc/privacy-policy.md).
+
+## De onde ele veio
+
+O Stride começou a partir do código do FitoTrack 16.3. A gravação com GPS, os mapas, os gráficos e a importação de GPX vêm de lá, do trabalho de Jannis Scheibe e de quem colaborou com ele.
+
+Por cima disso, refiz o visual e acrescentei metas, conquistas, recordes, treinos guiados, rotas favoritas, tênis, widget e figurinhas. O Stride é um projeto separado, então mande os defeitos dele para cá, e não para o FitoTrack.
+
+## Participe
+
+Achou um defeito ou teve uma ideia? [Abra uma issue](../../issues). Não precisa saber programar.
+
+Para compilar ou mexer no código, comece pelo [guia de desenvolvimento](doc/DESENVOLVER.md).
+
+## Feito com IA
+
+Uso IA para escrever o código do Stride. Eu decido o que ele faz, testo e escolho o que entra. O código está aberto para quem quiser conferir.
 
 ## Licença
 
-Stride é software livre, distribuído sob a **GNU General Public License v3.0 ou posterior**. É derivado do código aberto de Jannis Scheibe e colaboradores, também GPL-3.0; os avisos de copyright originais foram mantidos nos arquivos de código. Veja [LICENSE.txt](LICENSE.txt) e os avisos de terceiros em [NOTICE.md](NOTICE.md).
+O Stride é software livre, sob a [GPL-3.0 ou posterior](LICENSE.txt), a mesma licença do FitoTrack. Os avisos de copyright originais continuam nos arquivos de código. As fontes, os ícones e as bibliotecas estão nos [créditos](doc/CREDITOS.md).
 
-- Fontes Barlow e Barlow Condensed, de Jeremy Tribby: SIL Open Font License 1.1
-- Ícones [Phosphor](https://phosphoricons.com), de Helena Zhang e Tobias Fried: licença MIT (sinal de GPS e Bluetooth)
-- Ícones da interface e dos tipos de atividade adaptados do [Font Awesome Free](https://fontawesome.com), da Fonticons, Inc.: CC BY 4.0, e do [Tabler Icons](https://tabler.io/icons): MIT (alterados: os de atividade inclinados 10°; nos de movimento, rastros de velocidade)
-- Mapas © colaboradores do OpenStreetMap
-
----
-
-## English
-
-**Stride** is an open-source Android app for recording walks, runs, rides and hikes with GPS, with goals, records, streaks and achievements computed on the device. No ads, no account, no cloud. Licensed under GPL-3.0-or-later; derived from open source code by Jannis Scheibe and contributors.
+<p>
+  <a href="https://github.com/bezkyn"><img src="doc/readme/bezkyn.svg" width="22" align="top" alt=""></a> Feito por <a href="https://github.com/bezkyn"><b>bezkyn</b></a>
+</p>
