@@ -57,7 +57,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import de.tadris.fitness.ui.components.StrideTopAppBar as TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -320,11 +320,18 @@ private fun ShowWorkoutContent(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (data.hasRouteData) Modifier.offset(y = (-26).dp) else Modifier)
-                .clip(androidx.compose.foundation.shape.RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .then(
-                    if (pcD.glass) Modifier.background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(pcD.solid, pcD.solid.copy(alpha = 0f)), endY = 520f))
-                    else Modifier.background(pcD.bg)
+                    if (data.hasRouteData) {
+                        Modifier
+                            .offset(y = (-26).dp)
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                            .then(
+                                if (pcD.glass) Modifier.background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(pcD.solid, pcD.solid.copy(alpha = 0f)), endY = 520f))
+                                else Modifier.background(pcD.bg)
+                            )
+                    } else {
+                        Modifier.background(pcD.bg)
+                    }
                 )
                 .padding(horizontal = 16.dp, vertical = 18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -341,7 +348,10 @@ private fun ShowWorkoutContent(
                 Column(modifier = Modifier.padding(start = 12.dp)) {
                     Text(
                         text = de.tadris.fitness.ui.passada.workoutTitle(context, workout).uppercase(),
-                        style = de.tadris.fitness.ui.theme.PassadaType.title2.copy(fontSize = de.tadris.fitness.ui.theme.PassadaType.title2.fontSize * 1.2f),
+                        style = de.tadris.fitness.ui.theme.PassadaType.title2.copy(
+                            fontSize = de.tadris.fitness.ui.theme.PassadaType.title2.fontSize * 1.2f,
+                            lineHeight = de.tadris.fitness.ui.theme.PassadaType.title2.lineHeight * 1.2f,
+                        ),
                         maxLines = 2,
                         modifier = Modifier.clickable { showCommentDialog = true },
                     )

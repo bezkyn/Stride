@@ -79,7 +79,7 @@ fun WorkoutTypeSelector(
     Surface(
         onClick = { showDialog = true },
         shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceVariant,
+        color = de.tadris.fitness.ui.theme.PassadaTheme.colors.s2,
         modifier = modifier
     ) {
         Row(

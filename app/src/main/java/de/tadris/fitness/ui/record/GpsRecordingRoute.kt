@@ -255,7 +255,7 @@ fun GpsRecordingScreen(
                 Box(
                     Modifier
                         .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .background(de.tadris.fitness.ui.theme.PassadaTheme.colors.solid)
                         .pointerInput(Unit) {
                             awaitPointerEventScope {
                                 while (true) {

@@ -334,7 +334,7 @@ private fun EmptyDashboard(onRecord: () -> Unit, onImport: () -> Unit) {
             modifier = Modifier
                 .size(140.dp)
                 .clip(RoundedCornerShape(38.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainer),
+                .background(de.tadris.fitness.ui.theme.PassadaTheme.colors.s1),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

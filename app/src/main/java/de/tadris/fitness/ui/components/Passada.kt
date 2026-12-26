@@ -69,13 +69,38 @@ const val PASSADA_SKEW_DEGREES = 16f
 /** Paralelogramo inclinado (para botões, tags e barras). */
 class SkewShape(private val degrees: Float = 12f, private val corner: Dp = 3.dp) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val dx = size.height * tan(Math.toRadians(degrees.toDouble())).toFloat()
-        val path = Path().apply {
-            moveTo(dx, 0f)
-            lineTo(size.width, 0f)
-            lineTo(size.width - dx, size.height)
-            lineTo(0f, size.height)
-            close()
+        val dx = (size.height * tan(Math.toRadians(degrees.toDouble())).toFloat()).coerceAtMost(size.width / 2f)
+        val pts = arrayOf(
+            Offset(dx, 0f),
+            Offset(size.width, 0f),
+            Offset(size.width - dx, size.height),
+            Offset(0f, size.height),
+        )
+        val maxR = with(density) { corner.toPx() }.coerceAtLeast(0f)
+        val path = Path()
+        if (maxR <= 0.1f) {
+            path.moveTo(pts[0].x, pts[0].y)
+            path.lineTo(pts[1].x, pts[1].y)
+            path.lineTo(pts[2].x, pts[2].y)
+            path.lineTo(pts[3].x, pts[3].y)
+            path.close()
+        } else {
+            for (i in pts.indices) {
+                val prev = pts[(i + 3) % 4]
+                val curr = pts[i]
+                val next = pts[(i + 1) % 4]
+                val v1x = prev.x - curr.x; val v1y = prev.y - curr.y
+                val v2x = next.x - curr.x; val v2y = next.y - curr.y
+                val l1 = kotlin.math.hypot(v1x, v1y)
+                val l2 = kotlin.math.hypot(v2x, v2y)
+                if (l1 == 0f || l2 == 0f) continue
+                val d = minOf(maxR, l1 * 0.48f, l2 * 0.48f)
+                val p1x = curr.x + v1x / l1 * d; val p1y = curr.y + v1y / l1 * d
+                val p2x = curr.x + v2x / l2 * d; val p2y = curr.y + v2y / l2 * d
+                if (i == 0) path.moveTo(p1x, p1y) else path.lineTo(p1x, p1y)
+                path.quadraticTo(curr.x, curr.y, p2x, p2y)
+            }
+            path.close()
         }
         return Outline.Generic(path)
     }
@@ -164,7 +189,16 @@ fun SectionTitle(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(text = text.uppercase(), style = PassadaType.title2, color = MaterialTheme.colorScheme.onSurface)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier
+                    .padding(end = 8.dp)
+                    .size(width = 10.dp, height = 18.dp)
+                    .clip(SkewShape(PASSADA_SKEW_DEGREES, 1.dp))
+                    .background(Brand.Coral)
+            )
+            Text(text = text.uppercase(), style = PassadaType.title2, color = MaterialTheme.colorScheme.onSurface)
+        }
         if (action != null) Row(verticalAlignment = Alignment.CenterVertically, content = action)
     }
 }

@@ -100,7 +100,7 @@ fun HistoryScreen(
         (filter == null || w.workoutTypeId == filter) &&
             (query.isBlank() || workoutTitle(context, w).contains(query, ignoreCase = true))
     }
-    val monthFmt = remember { SimpleDateFormat("MMMM 'de' yyyy", Locale.getDefault()) }
+    val monthFmt = remember { SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "MMMM yyyy"), Locale.getDefault()) }
     val grouped = shown.groupBy { monthFmt.format(Date(it.start)).replaceFirstChar { c -> c.uppercase() } }
 
     // ritmo médio por semana (min/km), só atividades com distância
@@ -147,7 +147,14 @@ fun HistoryScreen(
                             Text(stringResource(R.string.avg_pace).uppercase(), style = PassadaType.title2, color = pc.ink)
                             Text(stringResource(R.string.pace_trend_sub, weekly.size), style = MaterialTheme.typography.bodySmall, color = pc.muted)
                         }
-                        MetricNumber(units.getPace(weekly.last()), style = PassadaType.numberM.copy(fontSize = PassadaType.numberM.fontSize * 1.1f), color = pc.limeText)
+                        MetricNumber(
+                            units.getPace(weekly.last()),
+                            style = PassadaType.numberM.copy(
+                                fontSize = PassadaType.numberM.fontSize * 1.1f,
+                                lineHeight = PassadaType.numberM.lineHeight * 1.1f,
+                            ),
+                            color = pc.limeText,
+                        )
                     }
                     Spacer(Modifier.height(8.dp))
                     Canvas(Modifier.fillMaxWidth().height(64.dp)) {

@@ -85,7 +85,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import de.tadris.fitness.ui.components.StrideTopAppBar as TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -117,7 +117,7 @@ import de.tadris.fitness.ui.map.WorkoutMap
 import de.tadris.fitness.ui.map.WorkoutMapColoring
 import de.tadris.fitness.util.Icon as WorkoutIcon
 
-private val gradientDark = Color(0xAF03031B)
+private val gradientDark = Brand.Ink.copy(alpha = 0.69f)
 
 @Composable
 fun ShareWorkoutScreen(

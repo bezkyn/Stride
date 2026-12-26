@@ -104,7 +104,7 @@ fun AchievementsScreen(onBack: () -> Unit, onYearReview: () -> Unit, onReminders
     details?.let { d ->
         AlertDialog(
             onDismissRequest = { details = null },
-            title = { Text(achievementTitle(d.def.id)) },
+            title = { Text(achievementTitle(d.def.id).uppercase()) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(achievementDescription(d))

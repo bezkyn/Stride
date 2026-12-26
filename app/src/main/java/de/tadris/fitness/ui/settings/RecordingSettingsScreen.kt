@@ -284,7 +284,7 @@ private fun AveragedSpeedDialog(
                         text = stringResource(R.string.preferenceCurrentSpeedAverageTimeTitle),
                         modifier = Modifier.weight(1f),
                     )
-                    Switch(checked = useAverage, onCheckedChange = { useAverage = it })
+                    de.tadris.fitness.ui.passada.PassadaSwitch(checked = useAverage) { useAverage = it }
                 }
                 if (useAverage) {
                     Text(

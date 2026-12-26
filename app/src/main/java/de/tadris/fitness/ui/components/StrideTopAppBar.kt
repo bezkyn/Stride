@@ -64,7 +64,7 @@ fun StrideTopAppBar(
                 .fillMaxWidth()
                 .background(if (colors != null) pc.solid.copy(alpha = 0.85f) else pc.bg)
                 .statusBarsPadding()
-                .padding(start = 14.dp, end = 12.dp, top = 12.dp, bottom = 8.dp),
+                .padding(start = 14.dp, end = 16.dp, top = 14.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -78,10 +78,14 @@ fun StrideTopAppBar(
             }
             Box(Modifier.weight(1f)) {
                 ProvideTextStyle(
-                    PassadaType.title2.copy(fontSize = PassadaType.title2.fontSize * 1.2f, color = pc.ink)
+                    PassadaType.title2.copy(
+                        fontSize = PassadaType.title2.fontSize * 1.2f,
+                        lineHeight = PassadaType.title2.lineHeight * 1.2f,
+                        color = pc.ink,
+                    )
                 ) { title() }
             }
-            Row(verticalAlignment = Alignment.CenterVertically, content = actions)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), content = actions)
         }
     }
 }

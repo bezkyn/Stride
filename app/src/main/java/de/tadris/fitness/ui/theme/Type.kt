@@ -77,7 +77,7 @@ val AppTypography = Typography(
     labelSmall = barlow(11, 16, FontWeight.Medium, 0.3),
 )
 
-/** Cantos: tags 3, tiles 10, botões 14, cartões 18, folhas 26 (dp). */
+/** Cantos: extraSmall 6, tiles 10, botões 14, cartões 18, folhas 26 (dp). */
 val PassadaShapes = Shapes(
     extraSmall = RoundedCornerShape(6.dp),
     small = RoundedCornerShape(10.dp),

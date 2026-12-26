@@ -316,7 +316,7 @@ fun DistanceGoalDialog(title: String, currentMeters: Int, presetsKm: List<Int>, 
     var text by remember { mutableStateOf(if (currentMeters > 0) (currentMeters / 1000).toString() else "") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title) },
+        title = { Text(title.uppercase()) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

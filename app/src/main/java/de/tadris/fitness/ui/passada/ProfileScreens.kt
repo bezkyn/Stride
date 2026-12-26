@@ -79,6 +79,8 @@ import de.tadris.fitness.ui.theme.Brand
 import de.tadris.fitness.ui.theme.PassadaTheme
 import de.tadris.fitness.ui.theme.PassadaType
 import de.tadris.fitness.ui.theme.ThemeSetting
+import de.tadris.fitness.ui.theme.glassBackdrop
+import de.tadris.fitness.ui.theme.glassScrollEdges
 
 /** Grupo com rótulo em caixa alta e cartão de linhas. */
 @Composable
@@ -157,7 +159,15 @@ fun PassadaProfileScreen(
         bottomBar = { PassadaBottomBar(PassadaTab.PROFILE, onTab, onNewActivity) },
     ) { padding ->
         Column(
-            Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp),
+            Modifier
+                .glassScrollEdges(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    top = padding.calculateTopPadding() + 4.dp,
+                    bottom = padding.calculateBottomPadding() + 12.dp,
+                    start = 16.dp,
+                    end = 16.dp,
+                ),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             PassadaCard(Modifier.fillMaxWidth(), onClick = onProfile, contentPadding = 14.dp) {
@@ -226,11 +236,14 @@ fun themeName(setting: String): String = stringResource(
 
 @Composable
 fun PassadaSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
+    val pc = PassadaTheme.colors
     Switch(
         checked = checked, onCheckedChange = onChange,
         colors = SwitchDefaults.colors(
             checkedTrackColor = Brand.Coral, checkedThumbColor = Color.White, checkedBorderColor = Brand.Coral,
-            uncheckedTrackColor = PassadaTheme.colors.s2, uncheckedThumbColor = Color.White, uncheckedBorderColor = PassadaTheme.colors.s2,
+            uncheckedTrackColor = if (pc.isDark) pc.s2 else pc.line,
+            uncheckedThumbColor = if (pc.isDark) Color.White else pc.muted,
+            uncheckedBorderColor = if (pc.isDark) pc.s2 else pc.faint,
         ),
     )
 }
@@ -253,7 +266,15 @@ fun AppearanceScreen(onBack: () -> Unit, onProfile: () -> Unit, onInterface: () 
 
     Scaffold(containerColor = pc.bg, topBar = { PassadaTopBar(stringResource(R.string.appearance_units), onBack = onBack) }) { padding ->
         Column(
-            Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 6.dp),
+            Modifier
+                .glassScrollEdges(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    top = padding.calculateTopPadding() + 6.dp,
+                    bottom = padding.calculateBottomPadding() + 16.dp,
+                    start = 16.dp,
+                    end = 16.dp,
+                ),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             PassadaLabel(stringResource(R.string.theme), Modifier.padding(start = 4.dp))
@@ -285,8 +306,9 @@ private fun RowScope.ThemePreview(name: String, bg: Color, surface: Color, ink: 
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f).clickable(role = Role.RadioButton, onClick = onClick)) {
         Box(
             Modifier.fillMaxWidth().height(140.dp).clip(RoundedCornerShape(16.dp)).background(bg)
-                .then(if (glass) Modifier.background(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Brand.Coral.copy(alpha = 0.55f), Color.Transparent), center = androidx.compose.ui.geometry.Offset(160f, 0f), radius = 260f))
-                    .background(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Brand.Lime.copy(alpha = 0.3f), Color.Transparent), center = androidx.compose.ui.geometry.Offset(220f, 420f), radius = 240f)) else Modifier)
+                .then(
+                    if (glass) Modifier.glassBackdrop() else Modifier
+                )
                 .border(2.dp, if (selected) Brand.Coral else pc.line, RoundedCornerShape(16.dp)).padding(10.dp),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -298,11 +320,11 @@ private fun RowScope.ThemePreview(name: String, bg: Color, surface: Color, ink: 
             }
             Box(Modifier.align(Alignment.BottomCenter).size(32.dp, 14.dp).clip(SkewShape(10f, 3.dp)).background(Brand.Coral))
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(Modifier.size(16.dp).clip(CircleShape).border(2.dp, if (selected) Brand.Coral else pc.faint, CircleShape), contentAlignment = Alignment.Center) {
-                if (selected) Box(Modifier.size(8.dp).clip(CircleShape).background(Brand.Coral))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Box(Modifier.size(14.dp).clip(CircleShape).border(2.dp, if (selected) Brand.Coral else pc.faint, CircleShape), contentAlignment = Alignment.Center) {
+                if (selected) Box(Modifier.size(6.dp).clip(CircleShape).background(Brand.Coral))
             }
-            Text(name, style = MaterialTheme.typography.labelLarge, color = pc.ink)
+            Text(name, style = MaterialTheme.typography.labelMedium, color = pc.ink, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
     }
 }
@@ -318,7 +340,15 @@ fun PassadaAboutScreen(onBack: () -> Unit, onAdvanced: () -> Unit) {
 
     Scaffold(containerColor = pc.bg, topBar = { PassadaTopBar(stringResource(R.string.aboutTitle), onBack = onBack) }) { padding ->
         Column(
-            Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 6.dp),
+            Modifier
+                .glassScrollEdges(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    top = padding.calculateTopPadding() + 6.dp,
+                    bottom = padding.calculateBottomPadding() + 16.dp,
+                    start = 16.dp,
+                    end = 16.dp,
+                ),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
