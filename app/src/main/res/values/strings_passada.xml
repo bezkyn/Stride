@@ -134,4 +134,5 @@
     <string name="offline_maps_link_hint">Download maps to use without internet</string>
     <string name="offline_maps_on">On</string>
     <string name="offline_maps_off">Off</string>
+    <string name="url_privacy_policy">https://github.com/bezkyn/Stride/blob/main/doc/privacy-policy.md</string>
 </resources>

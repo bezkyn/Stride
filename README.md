@@ -40,7 +40,7 @@ Depois disso, o próprio Stride avisa quando sai versão nova.
 
 Os treinos ficam guardados só no seu celular. Faça backup pelo app de vez em quando, porque sem ele não dá para recuperar nada se você perder o aparelho.
 
-A internet serve para carregar o mapa e procurar atualizações. O resto está na [política de privacidade](doc/privacy-policy.md).
+A internet serve para carregar o mapa e procurar atualizações. O resto está na [política de privacidade](doc/politica-de-privacidade.md).
 
 ## De onde ele veio
 
