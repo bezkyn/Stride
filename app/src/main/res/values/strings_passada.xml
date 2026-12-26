@@ -135,4 +135,6 @@
     <string name="offline_maps_on">On</string>
     <string name="offline_maps_off">Off</string>
     <string name="url_privacy_policy">https://github.com/bezkyn/Stride/blob/main/doc/privacy-policy.md</string>
+    <string name="about_strava_differences">Differences from Strava</string>
+    <string name="url_strava_differences">https://github.com/bezkyn/Stride/blob/main/doc/stride-e-strava.md</string>
 </resources>

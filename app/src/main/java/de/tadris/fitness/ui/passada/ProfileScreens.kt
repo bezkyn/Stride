@@ -358,6 +358,7 @@ fun PassadaAboutScreen(onBack: () -> Unit, onAdvanced: () -> Unit) {
             }
             UpdateCard()
             PassadaCard(Modifier.fillMaxWidth(), contentPadding = 0.dp) {
+                SettingsRowP(R.drawable.ph_mountains, pc.muted, stringResource(R.string.about_strava_differences), external = true) { open(context.getString(R.string.url_strava_differences)) }
                 SettingsRowP(R.drawable.ph_code, pc.muted, stringResource(R.string.aboutSourceCode), external = true) { open(context.getString(R.string.urlRepository)) }
                 SettingsRowP(R.drawable.ph_shield, pc.muted, stringResource(R.string.aboutPrivacyPolicy), external = true) { open(context.getString(R.string.url_privacy_policy)) }
                 SettingsRowP(R.drawable.ph_list, pc.muted, stringResource(R.string.aboutChangelog), external = true) { open(context.getString(R.string.urlChangelog)) }

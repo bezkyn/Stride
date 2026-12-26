@@ -42,6 +42,10 @@ Os treinos ficam guardados só no seu celular. Faça backup pelo app de vez em q
 
 A internet serve para carregar o mapa e procurar atualizações. O resto está na [política de privacidade](doc/politica-de-privacidade.md).
 
+## Vem do Strava?
+
+Os números dos dois apps não batem sempre, principalmente a subida. Veja [por que isso acontece e como deixar os dois mais próximos](doc/stride-e-strava.md).
+
 ## De onde ele veio
 
 O Stride começou a partir do código do FitoTrack 16.3. A gravação com GPS, os mapas, os gráficos e a importação de GPX vêm de lá, do trabalho de Jannis Scheibe e de quem colaborou com ele.
